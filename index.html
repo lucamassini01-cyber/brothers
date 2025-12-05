@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/css/index-730beb56454fa788691c8ceeac9c67a007997ae5e940761dcee894ef9228349f.css" />
+
+
+
+
+
+</head>
+<body><!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Fratelli 😎</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #ff5722;
+    }
+    .fratello {
+      background: #fff;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .stat {
+      margin: 10px 0;
+    }
+    .bar-container {
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 20px;
+    }
+    .bar {
+      height: 20px;
+      border-radius: 10px;
+      text-align: right;
+      padding-right: 5px;
+      color: white;
+      line-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Dashboard Fratelli 😎</h1>
+  <div id="dashboard"></div>
+
+  <script>
+    const fratelli = ["Fratello 1", "Fratello 2"];
+    const statistiche = ["Bagni sporchi", "Snack rubati", "Selfie imbarazzanti"];
+    const colori = ["#e91e63","#3f51b5","#009688"];
+
+    function randomInt(max) {
+      return Math.floor(Math.random() * (max + 1));
+    }
+
+    function creaDashboard() {
+      const container = document.getElementById("dashboard");
+      container.innerHTML = "";
+      fratelli.forEach((fratello, i) => {
+        const divFratello = document.createElement("div");
+        divFratello.className = "fratello";
+        divFratello.innerHTML = `<h2>${fratello} ${["😂","😜","🤪"][randomInt(2)]}</h2>`;
+        
+        statistiche.forEach((stat, j) => {
+          const valore = randomInt(50);
+          const statDiv = document.createElement("div");
+          statDiv.className = "stat";
+          statDiv.innerHTML = `
+            <strong>${stat}:</strong> ${valore}
+            <div class="bar-container">
+              <div class="bar" style="width:${valore*2}%;background:${colori[j]}">${valore}</div>
+            </div>
+          `;
+          divFratello.appendChild(statDiv);
+        });
+        container.appendChild(divFratello);
+      });
+    }
+
+    creaDashboard();
+
+    // Aggiorna ogni 5 secondi per più divertimento
+    setInterval(creaDashboard, 5000);
+  </script>
+
+</body>
+</html>
+</body>
+</html>
